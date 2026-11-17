@@ -18,7 +18,7 @@ ptBR["lti:register-tool:descriptions:use-docker-internal-host"] =
 ptBR["lti:register-tool:buttons:register-tool"] = "Registrar ferramenta LTI";
 ptBR["lti:register-tool:registration-endpoint-invalid-type"] =
   "O endpoint de registro da plataforma precisa ser um URL válido.";
-ptBR["lti:register-tool:registration-success-message"] = "Ferramenta registrada com successo!";
+ptBR["lti:register-tool:registration-success-message"] = "Ferramenta registrada com sucesso!";
 ptBR["lti:register-tool:ready-to-go-paragraph"] =
   "Você está quase lá. Basta conectar-se com a ferramenta para finalizar o registro!";
 ptBR["lti:register-tool:buttons:finish-registration"] = "Finalizar registro";
