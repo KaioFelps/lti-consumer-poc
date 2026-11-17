@@ -39,7 +39,7 @@ export class LtiScoresController {
   @Rest()
   @Post("lineitems/:lineItemId/scores")
   @ConfigAuthGuard({ strategy: AuthStrategy.LtiToolsJwt })
-  public createLineItem(
+  public publishScore(
     @Headers("accept") acceptHeader: string | undefined,
     @Headers("content-type") contentTypeHeader: string | undefined,
     @Body() body: ScoreDTO,
