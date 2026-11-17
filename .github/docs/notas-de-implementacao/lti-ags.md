@@ -205,11 +205,10 @@ reverso, uma solução um pouco mais robusta — _Fanout_ —será utilizada par
 - Cada instância da plataforma manterá um _hashmap_ de conexões com o front-end, mapeado pelos IDs da atividade
   e do usuário.
 
-    [Como o _hashmap_ será utilizado pelos _workers_ que processam os _jobs_ (neste caso, os de sincronização
-    de notas), ele precisa ser _thread-safe_. A biblioteca lru-cache foi utilizada visando utilizar seu
-    mecanismo de TTL.]
+    (Como não serão utilizados _jobs_ nem _workers_ em _threads_ separadas, não há necessidade do _hashmap_
+    ser _thread_safe_. A biblioteca lru-cache foi utilizada devido ao seu mecanismo de TTL.)
 
-- Toda insância da plataforma estará conectado com o Redis no modelo publicador/consumidor.
+- Toda instância da plataforma estará conectado com o Redis no modelo publicador/consumidor.
 - Ao receber um novo _score_, a instância deve publicar um evento no Redis anunciando que a nota foi recebida.
 - Ao receber um novo evento de nota recebida, cada instância (consumidora) deve verificar pelos IDs da atividade
   e do usuário (extraídos do _payload_ do evento) se ela é a detentora da conexão com o front-end:
