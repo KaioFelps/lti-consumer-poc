@@ -16,13 +16,13 @@ import { LtiRepositoryError } from "$/core/errors/repository.error.js";
 import { LtiLaunchData } from "$/core/launch-data.js";
 import { InitiateLaunchRequest } from "$/core/messages/initiate-launch.js";
 import { LTIResourceLinkLaunchRequest } from "$/core/messages/resource-link-launch.js";
-import { MessageRequests } from "$/core/messages.js";
 import { Platform } from "$/core/platform.js";
 import { FindManyParams } from "$/core/repositories/resource-links.repository.js";
 import { LtiToolsRepository } from "$/core/repositories/tools.repository.js";
 import { LtiResourceLink } from "$/core/resource-link.js";
 import { LtiTool } from "$/core/tool.js";
 import { UserIdentity, UserRoles } from "$/core/user-identity.js";
+import { LtiBaseRequestMessage } from "$/security/messages/request-message.js";
 import * as validateRequestFn from "$/security/validate-authentication-request.js";
 import { createContext } from "$/tests/common/factories/context.factory.js";
 import { createPlatform } from "$/tests/common/factories/platform.factory.js";
@@ -549,10 +549,10 @@ describe("[Core] Prepare Launch Request Service", async () => {
   it("should include presentation specified in the launch data as an LTI claim", async () => {
     const { resourceLink, sessionUserId, tool } = getValidDataForInitiation();
 
-    const presentation = MessageRequests.Presentation.create({
+    const presentation = LtiBaseRequestMessage.Presentation.create({
       width: 100,
       height: 200,
-      documentTarget: MessageRequests.DocumentTarget.Frame,
+      documentTarget: LtiBaseRequestMessage.DocumentTarget.Frame,
       locale: "pt-BR",
       returnUrl: new URL(faker.internet.url()),
     });

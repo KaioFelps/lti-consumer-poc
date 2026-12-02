@@ -20,7 +20,6 @@ import { UserIdentity, UserRoles } from "$/core/user-identity.js";
 import { LtiBaseRequestMessage } from "$/security/messages/request-message.js";
 import { PrepareIdTokenError, prepareIdToken } from "$/security/prepare-id-token.js";
 import { InvalidRequestMessageError } from "../errors/invalid-request-message.error.js";
-import { MessageRequests } from "../messages.js";
 import { Platform } from "../platform.js";
 import { LtiTool } from "../tool.js";
 
@@ -66,9 +65,9 @@ type CreateFromLtiRecordArgs<CR = never, CC = never> = {
  */
 export class LTIResourceLinkLaunchRequest<
   CustomRoles extends string = never,
-  CustomContextType = never,
+  CustomContextType = unknown,
 > extends LtiBaseRequestMessage<PrepareIdTokenError, CustomRoles, CustomContextType> {
-  private vendorClaims: MessageRequests.VendorExtraClaims | undefined;
+  private vendorClaims: LtiBaseRequestMessage.VendorExtraClaims | undefined;
   public customClaims: Record<string, string> = {};
 
   protected constructor(
@@ -152,7 +151,7 @@ export class LTIResourceLinkLaunchRequest<
     );
   }
 
-  public setVendorClaims(claims: MessageRequests.VendorExtraClaims) {
+  public setVendorClaims(claims: LtiBaseRequestMessage.VendorExtraClaims) {
     this.vendorClaims = claims;
   }
 

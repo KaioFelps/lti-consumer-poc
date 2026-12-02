@@ -1,6 +1,6 @@
 import { option as opt } from "fp-ts";
 import { LtiLaunchData } from "$/core/launch-data.js";
-import { MessageRequests } from "$/core/messages.js";
+import { LtiBaseRequestMessage } from "$/security/messages/request-message.js";
 
 type Payload = {
   launchId: string;
@@ -35,11 +35,11 @@ function intoPayload(launch: LtiLaunchData): Payload {
 }
 
 function fromPayload(payload: Payload): LtiLaunchData {
-  let presentation: MessageRequests.Presentation | undefined;
+  let presentation: LtiBaseRequestMessage.Presentation | undefined;
 
   if (payload.presentation) {
-    presentation = MessageRequests.Presentation.create({
-      documentTarget: payload.presentation.documentTarget as MessageRequests.DocumentTarget,
+    presentation = LtiBaseRequestMessage.Presentation.create({
+      documentTarget: payload.presentation.documentTarget as LtiBaseRequestMessage.DocumentTarget,
       width: payload.presentation.width,
       height: payload.presentation.height,
       locale: payload.presentation.locale,

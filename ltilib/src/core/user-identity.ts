@@ -21,7 +21,7 @@ const OIDC_STANDARD_USER_CLAIM = [
   "address",
 ] as const;
 
-type OidcStandardUserClaim = (typeof OIDC_STANDARD_USER_CLAIM)[number];
+export type OidcStandardUserClaim = (typeof OIDC_STANDARD_USER_CLAIM)[number];
 
 /**
  * Represents a User (and hence a member) who is initiating the launch.
@@ -70,7 +70,7 @@ export class UserIdentity<CustomRoles = never> implements IntoLtiClaim {
    */
   public roles?: UserRoles<CustomRoles> = [];
 
-  private extraClaims_: Record<string, string> = {};
+  private extraClaims_: Partial<Record<OidcStandardUserClaim, string>> = {};
 
   private constructor(args: Args<CustomRoles>) {
     Object.assign(this, args);

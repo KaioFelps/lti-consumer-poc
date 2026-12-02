@@ -16,9 +16,9 @@ import type { User } from "@/modules/identity/user/user.entity.js";
 import { Routes } from "@/routes.js";
 import { InvalidLaunchInitiationError } from "$/core/errors/invalid-launch-initiation.error.js";
 import { LtiRepositoryError } from "$/core/errors/repository.error.js";
-import { MessageRequests } from "$/core/messages.js";
 import { Platform } from "$/core/platform.js";
 import { LtiLaunchServices } from "$/core/services/launch.services.js";
+import { LtiBaseRequestMessage } from "$/security/messages/request-message.js";
 import { InitiateLaunchDto } from "./dtos/initiate-launch.dto.js";
 import { LaunchLoginDto } from "./dtos/launch-login.dto.js";
 import { PostLaunchDto } from "./dtos/post-launch.dto.js";
@@ -59,8 +59,8 @@ export class LtiLaunchesController {
     @SessionUser() user: User,
     @Res() response: HttpResponse,
   ) {
-    const presentation = MessageRequests.Presentation.create({
-      documentTarget: MessageRequests.DocumentTarget.Window,
+    const presentation = LtiBaseRequestMessage.Presentation.create({
+      documentTarget: LtiBaseRequestMessage.DocumentTarget.Window,
       width,
       height,
       locale: this.t.getLocale(),

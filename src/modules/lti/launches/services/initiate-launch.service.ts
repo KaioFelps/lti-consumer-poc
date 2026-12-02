@@ -5,13 +5,13 @@ import { IrrecoverableError } from "@/core/errors/irrecoverable-error.js";
 import { User } from "@/modules/identity/user/user.entity.js";
 import { findResourceLinkByIdService } from "@/modules/lti/resource-links/services/find-resource-link-by-id.service.js";
 import { FindToolByIdService } from "@/modules/lti/tools/services/find-tool-by-id.service.js";
-import { MessageRequests } from "$/core/messages.js";
 import { LtiResourceLink } from "$/core/resource-link.js";
 import { LtiLaunchServices } from "$/core/services/launch.services.js";
+import { LtiBaseRequestMessage } from "$/security/messages/request-message.js";
 
 type Params = {
   resourceLinkId: string;
-  presentation?: MessageRequests.Presentation;
+  presentation?: LtiBaseRequestMessage.Presentation;
   user: User;
 };
 

@@ -3,9 +3,9 @@ import { either as e } from "fp-ts";
 import { MessageType } from "$/core/claims/serialization.js";
 import { InvalidLaunchInitiationError } from "$/core/errors/invalid-launch-initiation.error.js";
 import { LtiRepositoryError } from "$/core/errors/repository.error.js";
-import { MessageRequests } from "$/core/messages.js";
 import { Platform } from "$/core/platform.js";
 import { LtiTool } from "$/core/tool.js";
+import { LtiBaseRequestMessage } from "$/security/messages/request-message.js";
 import { createPlatform } from "$/tests/common/factories/platform.factory.js";
 import { createResourceLink } from "$/tests/common/factories/resource-link.factory.js";
 import { createTool } from "$/tests/common/factories/tool.factory.js";
@@ -233,10 +233,10 @@ describe("[Core] Initiate Launch Service", async () => {
   it("should store presentation data for the next launch step", async () => {
     const { resourceLink, sessionUserId, tool } = getValidLaunchInitiationData();
 
-    const presentation = MessageRequests.Presentation.create({
+    const presentation = LtiBaseRequestMessage.Presentation.create({
       width: 100,
       height: 250,
-      documentTarget: MessageRequests.DocumentTarget.Frame,
+      documentTarget: LtiBaseRequestMessage.DocumentTarget.Frame,
       locale: "pt-BR",
       returnUrl: new URL(platform.issuer),
     });

@@ -5,11 +5,11 @@ import { InvalidLaunchInitiationError } from "$/core/errors/invalid-launch-initi
 import { LtiRepositoryError } from "$/core/errors/repository.error.js";
 import { LtiLaunchData } from "$/core/launch-data.js";
 import { InitiateLaunchRequest } from "$/core/messages/initiate-launch.js";
-import { MessageRequests } from "$/core/messages.js";
 import { Platform } from "$/core/platform.js";
 import { LtiLaunchesRepository } from "$/core/repositories/launches.repository.js";
 import { LtiResourceLink } from "$/core/resource-link.js";
 import { LtiTool } from "$/core/tool.js";
+import { LtiBaseRequestMessage } from "$/security/messages/request-message.js";
 
 export type InitiateLaunchParams = {
   /**
@@ -22,7 +22,7 @@ export type InitiateLaunchParams = {
   /**
    * Indicates how to present this resource link launch.
    */
-  presentation?: MessageRequests.Presentation;
+  presentation?: LtiBaseRequestMessage.Presentation;
   /**
    * If present, overrides `resourceLink.resource` URL.
    */

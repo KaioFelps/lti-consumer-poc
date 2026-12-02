@@ -5,12 +5,12 @@ import { either as e } from "fp-ts";
 import * as jose from "jose";
 import { JSDOM, VirtualConsole } from "jsdom";
 import { MessageType } from "$/core/claims/serialization.js";
+import { LtiBaseRequestMessage } from "$/security/messages/request-message.js";
 import { createContext } from "$/tests/common/factories/context.factory.js";
 import { createPlatform } from "$/tests/common/factories/platform.factory.js";
 import { createResourceLink } from "$/tests/common/factories/resource-link.factory.js";
 import { createTool } from "$/tests/common/factories/tool.factory.js";
 import { createMockKeySet } from "$/tests/utils/create-jwks.js";
-import { MessageRequests } from "../messages.js";
 import { Platform } from "../platform.js";
 import { LtiResourceLink } from "../resource-link.js";
 import { LtiTool } from "../tool.js";
@@ -47,7 +47,7 @@ describe("[Core] Resource link Launch Request", async () => {
       context: createContext(),
       userIdentity: UserIdentity.create<never>({ id: generateUUID() }),
       fallbackUserRoles: undefined,
-    };
+    } satisfies Parameters<typeof LTIResourceLinkLaunchRequest.create>[0];
   }
 
   function getDataWithCustomProperties({
@@ -137,7 +137,7 @@ describe("[Core] Resource link Launch Request", async () => {
   });
 
   it("should include vendor extra claims in the final payload at the same level as other standard LTI claims", async () => {
-    const vendorClaims = MessageRequests.VendorExtraClaims.create("https://my.lms.com", {
+    const vendorClaims = LtiBaseRequestMessage.VendorExtraClaims.create("https://my.lms.com", {
       foo: true,
     });
 

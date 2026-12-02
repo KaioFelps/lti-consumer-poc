@@ -1,7 +1,7 @@
 import { ClassProperties } from "common/src/types/class-properties.js";
 import { Optional } from "common/src/types/optional.js";
 import { generateUUID, UUID } from "common/src/types/uuid.js";
-import { MessageRequests } from "./messages.js";
+import { LtiBaseRequestMessage } from "$/security/messages/request-message.js";
 
 type Args = Optional<ClassProperties<LtiLaunchData>, "id">;
 
@@ -11,7 +11,7 @@ export class LtiLaunchData {
     public readonly resourceLinkId: UUID,
     public readonly userId: string,
     public readonly targetLinkUrl: URL,
-    public readonly presentation?: MessageRequests.Presentation,
+    public readonly presentation?: LtiBaseRequestMessage.Presentation,
   ) {}
 
   public static create({
