@@ -58,7 +58,7 @@ type CreateFromLtiRecordArgs<CR = never, CC = never> = {
    *
    * @see {@link https://www.imsglobal.org/spec/lti/v1p3/#custom-properties-and-variable-substitution Custom Properties}
    */
-  customClaims: Record<string, string>;
+  customClaims?: Record<string, string>;
 };
 
 /**
