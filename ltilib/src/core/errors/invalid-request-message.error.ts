@@ -12,11 +12,11 @@ type Args = Omit<IOAuthError<ErrorCode>, "httpStatusCode">;
  * A non-normative error that can be returned when an LTI Launch is not
  * valid and thus cannot be successfuly formed.
  */
-export class InvalidResourceLinkLaunchError extends OAuthError<ErrorCode> {
+export class InvalidRequestMessageError extends OAuthError<ErrorCode> {
   public constructor(args: Args) {
     super({
       ...args,
-      httpStatusCode: InvalidResourceLinkLaunchError.resolveHttpStatusCode(args.reason),
+      httpStatusCode: InvalidRequestMessageError.resolveHttpStatusCode(args.reason),
     });
   }
 
