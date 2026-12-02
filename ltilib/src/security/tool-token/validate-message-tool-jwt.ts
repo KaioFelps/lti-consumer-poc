@@ -8,12 +8,12 @@ import { JoseJwtClaimValidationFailureReason } from "$/lib/jose.js";
 
 type ToolData = {
   clientId: string;
-  jwks: (protectedHeader?: unknown, token?: unknown) => Promise<CryptoKey>;
+  jwks: jose.JWTVerifyGetKey;
 };
 
-type VendorClaimsValidator<T extends jose.JWTPayload> = (
-  claims: Record<string, unknown>,
-) => Either<jerr.JWTClaimValidationFailed, T>;
+type VendorClaimsValidator<TPayload extends jose.JWTPayload> = (
+  claims: TPayload,
+) => Either<jerr.JWTClaimValidationFailed, TPayload>;
 
 export type ValidateMessageToolJwtOptions<T extends jose.JWTPayload> = {
   /**
@@ -206,7 +206,7 @@ function performVendorValidations<T extends Record<string, unknown>>(
   const vendorEntries = vendorPrefix
     ? Object.entries(claims).filter(([key, _]) => key.startsWith(vendorPrefix))
     : [];
-  const vendorClaims = Object.fromEntries(vendorEntries);
+  const vendorClaims = Object.fromEntries(vendorEntries) as T;
   return vendorValidator?.(vendorClaims) ?? either.right(claims);
 }
 

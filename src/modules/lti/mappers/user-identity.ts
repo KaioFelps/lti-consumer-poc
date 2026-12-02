@@ -1,5 +1,5 @@
 import { Person } from "@/modules/identity/person/person.entity.js";
-import { UserIdentity, UserRoles } from "$/core/user-identity.js";
+import { OidcStandardUserClaim, UserIdentity, UserRoles } from "$/core/user-identity.js";
 import utils from "./index.js";
 
 /**
@@ -21,7 +21,7 @@ export function mapPersonToUserIdentity<CustomRoles = never>(
 
   if (extraClaims) {
     for (const [key, value] of Object.entries(extraClaims)) {
-      identity.addExtraClaim(key, value);
+      identity.addExtraClaim(key as OidcStandardUserClaim, value);
     }
   }
 
