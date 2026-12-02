@@ -6,6 +6,23 @@ type Args<CR> = Omit<ClassProperties<UserIdentity<CR>>, "extraClaims">;
 
 export type UserRoles<CR = never> = [] | [AnyLtiRole, ...(CR | AnyLtiRole)[]];
 
+const OIDC_STANDARD_USER_CLAIM = [
+  "middle_name",
+  "nickname",
+  "preferred_username",
+  "profile",
+  "picture",
+  "website",
+  "gender",
+  "birthdate",
+  "zoneinfo",
+  "phone_number",
+  "phone_number_verified",
+  "address",
+] as const;
+
+type OidcStandardUserClaim = (typeof OIDC_STANDARD_USER_CLAIM)[number];
+
 /**
  * Represents a User (and hence a member) who is initiating the launch.
  */
@@ -71,17 +88,25 @@ export class UserIdentity<CustomRoles = never> implements IntoLtiClaim {
       name: this.name,
       email: this.email,
       locale: this.locale,
+      // we skip roles on purpose since it's handled separately by the messages using this to compose its claims
       ...this.extraClaims_,
     };
   }
 
   /**
-   * Inserts a extra user identity claim from those specified in [Standard Claims (OIDC Core 1.0)].
+   * Inserts an extra user identity claim from those specified in [Standard Claims (OIDC Core 1.0)].
+   *
+   * If `key` is not one of those specified in [Standard Claims (OIDC Core 1.0)], it'll be silently
+   * ignored.
    *
    * [Standard Claims (OIDC Core 1.0)]: https://openid.net/specs/openid-connect-core-1_0.html#StandardClaims
    */
-  public addExtraClaim(key: string, value: string) {
-    this.extraClaims_[key] = value;
+  public addExtraClaim(key: OidcStandardUserClaim, value: string) {
+    if (OIDC_STANDARD_USER_CLAIM.includes(key)) this.extraClaims_[key] = value;
+  }
+
+  public removeExtraClaim(key: OidcStandardUserClaim) {
+    delete this.extraClaims_[key];
   }
 
   public get extraClaims() {
